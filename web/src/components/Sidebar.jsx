@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PawLogo, SearchIcon, PlusIcon, DotsIcon, GearIcon, PinIcon } from './Icons.jsx';
+import { PawLogo, SearchIcon, PlusIcon, DotsIcon, GearIcon, PinIcon, PencilIcon } from './Icons.jsx';
 
 export default function Sidebar({ state, activeId, onSelect, onNewBot, onNewChannel, onEdit, onOpenSettings }) {
   const [menu, setMenu] = useState(null); // {type, id}
@@ -17,13 +17,13 @@ export default function Sidebar({ state, activeId, onSelect, onNewBot, onNewChan
 
   return (
     <aside className="sidebar">
-      <div className="brand"><span className="logo"><PawLogo /></span>OpenPawBot</div>
+      <div className="brand"><span className="logo"><PawLogo size={15} /></span>OpenPawBot</div>
+      <button className="new-chat" onClick={onNewBot}><PencilIcon size={15} />New chat</button>
       <div style={{ position: 'relative' }}>
         <span style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--dim2)', display: 'grid' }}><SearchIcon size={14} /></span>
         <input className="search" style={{ paddingLeft: 32 }} placeholder="Search bots & channels" value={search} onChange={(e) => setSearch(e.target.value)} />
       </div>
       <div className="side-actions">
-        <button onClick={onNewBot}><PlusIcon size={13} />New bot</button>
         <button onClick={onNewChannel}><PlusIcon size={13} />New channel</button>
       </div>
 

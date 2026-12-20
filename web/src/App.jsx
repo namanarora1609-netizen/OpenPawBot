@@ -11,6 +11,7 @@ export default function App() {
   const [streaming, setStreaming] = useState({}); // msgId -> text
   const [editing, setEditing] = useState(null); // {type:'bot'|'channel', item?}
   const [showSettings, setShowSettings] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
   const [toast, setToast] = useState(null);
   const activeRef = useRef(null);
   activeRef.current = activeId;
@@ -84,11 +85,12 @@ export default function App() {
     : { kind: 'bot', bot: state.bots.find((b) => b.id === activeId) };
 
   return (
-    <div className="app">
+    <div className={`app${navOpen ? ' nav-open' : ''}`}>
+      <div className="backdrop" onClick={() => setNavOpen(false)} />
       <Sidebar
         state={state}
         activeId={activeId}
-        onSelect={setActiveId}
+        onSelect={(id) => { setActiveId(id); setNavOpen(false); }}
         onNewBot={() => setEditing({ type: 'bot' })}
         onNewChannel={() => setEditing({ type: 'channel' })}
         onEdit={(type, item) => setEditing({ type, item })}
@@ -100,6 +102,7 @@ export default function App() {
         messages={messages}
         streaming={streaming}
         onNewBot={() => setEditing({ type: 'bot' })}
+        onToggleNav={() => setNavOpen((o) => !o)}
         onSend={(text) => api.send(activeId, text).catch((e) => setToast(e.message))}
         onClear={async () => {
           await api.clearThread(activeId);

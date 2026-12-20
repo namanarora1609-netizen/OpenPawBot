@@ -31,3 +31,7 @@ export const ChevronDown = (p) => <I size={13} {...p}><path d="m6 9 6 6 6-6" /><
 export const PinIcon = (p) => <I size={12} {...p}><path d="M9 3h6l-1 6 3.5 3H6.5L10 9z" /><path d="M12 12v8" /></I>;
 export const TerminalIcon = (p) => <I size={14} {...p}><path d="m5 8 4 4-4 4" /><path d="M12 17h7" /></I>;
 export const HelpIcon = (p) => <I size={14} {...p}><circle cx="12" cy="12" r="8.5" /><path d="M9.6 9.4A2.6 2.6 0 0 1 12 7.8c1.4 0 2.5 1 2.5 2.2 0 1.6-2.5 2-2.5 3.6" /><circle cx="12" cy="16.8" r="0.4" fill="currentColor" stroke="none" /></I>;
+
+export const MenuIcon = (p) => <I {...p}><path d="M4 7h16M4 12h16M4 17h16" /></I>;
+export const PencilIcon = (p) => <I {...p}><path d="m15 5 4 4L8 20l-5 1 1-5z" /><path d="m13 7 4 4" /></I>;
+export const ArrowUpIcon = (p) => <I {...p}><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></I>;
