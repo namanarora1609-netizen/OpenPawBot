@@ -93,7 +93,32 @@ export default function App() {
         onSelect={(id) => { setActiveId(id); setNavOpen(false); }}
         onNewBot={() => setEditing({ type: 'bot' })}
         onNewChannel={() => setEditing({ type: 'channel' })}
-        onEdit={(type, item) => setEditing({ type, item })}
+        onEdit={async (type, item) => {
+          // Sidebar quick actions first; only real editors fall through to modals.
+          if (type === 'bot-pin') {
+            await api.updateBot(item.id, { pinned: !item.pinned });
+            refreshState();
+            return;
+          }
+          if (type === 'bot-unread') {
+            await api.updateBot(item.id, { unread: true });
+            refreshState();
+            return;
+          }
+          if (type === 'bot-delete') {
+            await api.deleteBot(item.id);
+            if (activeRef.current === item.id) setActiveId(null);
+            refreshState();
+            return;
+          }
+          if (type === 'channel-delete') {
+            await api.deleteChannel(item.id);
+            if (activeRef.current === 'ch_' + item.id) setActiveId(null);
+            refreshState();
+            return;
+          }
+          setEditing({ type, item });
+        }}
         onOpenSettings={() => setShowSettings(true)}
       />
       <Chat
